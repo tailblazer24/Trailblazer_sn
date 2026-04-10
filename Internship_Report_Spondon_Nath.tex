@@ -1,0 +1,484 @@
+\documentclass[12pt,a4paper]{report}
+
+% ── Packages ────────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{fontenc}
+\usepackage{inputenc}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{tocloft}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{float}
+
+% ── Hyperlink setup ──────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    pdftitle={Internship Report - Spondon Nath},
+    pdfauthor={Spondon Nath}
+}
+
+% ── Heading styles ───────────────────────────────────────────────────────────
+\titleformat{\chapter}[block]
+  {\normalfont\large\bfseries}{}{0em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% ── Table colours ────────────────────────────────────────────────────────────
+\definecolor{headerblue}{RGB}{31,78,121}
+\definecolor{rowgray}{RGB}{222,234,241}
+\definecolor{lightgreen}{RGB}{220,240,230}
+\definecolor{civicgreen}{RGB}{30,127,92}
+\definecolor{alertred}{RGB}{214,69,69}
+\definecolor{pendingamber}{RGB}{245,166,35}
+
+% ── Line spacing ─────────────────────────────────────────────────────────────
+\setstretch{1.5}
+
+% ── List style ───────────────────────────────────────────────────────────────
+\setlist[itemize]{noitemsep, topsep=4pt, leftmargin=1.5em}
+
+% ── Page style ───────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Trailblazer Internship Report}
+\lhead{\small Spondon Nath | Roll No: 33215}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── TOC style ────────────────────────────────────────────────────────────────
+\renewcommand{\contentsname}{Contents}
+\setlength{\cftbeforechapskip}{6pt}
+
+% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── COVER PAGE ───────────────────────────────────────────────────────────────
+\begin{titlepage}
+\centering
+
+\fbox{
+\begin{minipage}[c][0.95\textheight][c]{0.95\textwidth}
+\centering
+
+{\large\bfseries SCTR's Pune Institute of Computer Technology}\\
+{\normalsize\bfseries Dhankawadi, Pune}\\[0.6cm]
+
+{\large\bfseries AN INTERNSHIP REPORT ON}\\[0.5cm]
+
+\begin{minipage}{0.85\textwidth}
+\centering
+{\large\bfseries Trailblazer --- AI-Powered Global Career Intelligence Platform}
+\end{minipage}
+
+\vspace{1cm}
+
+{\normalsize\bfseries SUBMITTED BY}\\
+Name: Spondon Nath\\
+Class: TE-IT\\
+Roll No: 33215\\[0.8cm]
+
+{\normalsize\bfseries Under the guidance of}\\
+Mr. Vinit. R. Tribhuvan\\
+(Department of Information Technology, PICT)\\[0.6cm]
+
+% ── LOGO ───────────────────
+% \includegraphics[width=2in]{logo.jpeg}\\[0.6cm]
+
+{\normalsize\bfseries DEPARTMENT OF INFORMATION TECHNOLOGY}\\
+{\normalsize ACADEMIC YEAR 2025--26}
+
+\end{minipage}
+}
+
+\end{titlepage}
+
+% ── CERTIFICATE ──────────────────────────────────────────────────────────────
+\newpage
+\pagestyle{empty}
+
+\begin{center}
+
+% \includegraphics[width=1in]{logo.jpeg}\\[0.3cm]
+
+{\large\bfseries DEPARTMENT OF INFORMATION TECHNOLOGY}\\
+{\large\bfseries SCTR's Pune Institute of Computer Technology}\\
+{\normalsize\bfseries Dhankawadi, Pune, Maharashtra 411043}\\[0.5cm]
+
+{\Large\bfseries CERTIFICATE}\\[0.6cm]
+
+\end{center}
+
+\begin{center}
+This is to certify that the SPPU Curriculum-based internship report entitled
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+{\normalsize\bfseries ``UI Development, Theme Architecture, Data Visualization,\\
+and Personalization Flows for the Trailblazer Platform''}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+Submitted by\\[0.2cm]
+\textit{Spondon Nath}\\
+\textit{Roll No: 33215}
+\end{center}
+
+\vspace{0.4cm}
+
+\noindent
+has satisfactorily completed the curriculum-based internship under the guidance of \textbf{Mr. Vinit. R. Tribhuvan} (Department of Information Technology, PICT) towards the partial fulfillment of Third Year Information Technology Semester VI, Academic Year 2025--26 of Savitribai Phule Pune University.
+
+\vspace{2cm}
+
+\noindent
+\begin{tabular}{p{0.45\textwidth} p{0.45\textwidth}}
+\textbf{Mr. Vinit. R. Tribhuvan} & \hfill\textbf{Prof. (Dr.) Emmanuel M.}\\
+Internship Guide & \hfill Head\\
+Department of Information Technology & \hfill Department of Information Technology\\
+                & \hfill PICT, Pune
+\end{tabular}
+
+\vspace{1cm}
+
+\noindent
+Place: Pune\\
+Date: \underline{\hspace{3cm}}
+
+% ── ACKNOWLEDGEMENT ──────────────────────────────────────────────────────────
+\newpage
+\pagestyle{empty}
+\begin{center}
+{\large\bfseries ACKNOWLEDGEMENT}
+\end{center}
+\vspace{0.3cm}
+
+I would like to express my sincere gratitude to all those who supported me during the development of this project. I extend my heartfelt thanks to my internship guide \textbf{Mr. Vinit. R. Tribhuvan}, Department of Information Technology, PICT, whose mentorship and technical guidance were instrumental in the successful execution of this project.
+
+I sincerely thank my team members for their dedicated collaboration throughout the development lifecycle. Working as a team on a full-stack career intelligence platform was both challenging and deeply rewarding. Each team member brought a unique perspective and skill set, and the collaborative spirit significantly elevated the quality of the final product.
+
+I also extend my gratitude to \textbf{Dr. Emmanuel M.}, Head of the Department of Information Technology, for providing the opportunity to undertake this curriculum-based internship and for their continued support throughout the academic year.
+
+Finally, I am grateful to all the faculty members of the Department of Information Technology at PICT who have guided me through my academic journey and instilled in me the values of diligent engineering practice.
+
+\vspace{1cm}
+\noindent Name: Spondon Nath\\
+\noindent Roll No: 33215
+
+% ── TABLE OF CONTENTS ────────────────────────────────────────────────────────
+\newpage
+\pagestyle{empty}
+\tableofcontents
+
+% ════════════════════════════════════════════════════════════════════════════
+% MAIN BODY
+% ════════════════════════════════════════════════════════════════════════════
+\newpage
+\pagestyle{fancy}
+\setcounter{page}{1}
+
+% ── 1. Title ─────────────────────────────────────────────────────────────────
+\chapter*{1.\quad Title}
+\addcontentsline{toc}{chapter}{1. Title}
+
+\textbf{Project Title:} Trailblazer --- AI-Powered Global Career Intelligence Platform
+
+\textbf{Intern:} Spondon Nath \quad \textbf{Roll No:} 33215 \quad \textbf{Class:} TE-IT
+
+\textbf{Guide:} Mr. Vinit. R. Tribhuvan, Department of Information Technology, PICT
+
+\textbf{Academic Year:} 2025--26 \quad \textbf{Semester:} VI
+
+% ── 2. Introduction ──────────────────────────────────────────────────────────
+\chapter*{2.\quad Introduction}
+\addcontentsline{toc}{chapter}{2. Introduction}
+
+Trailblazer is a career intelligence web application designed to bridge the gap between job seekers and opaque global job market data. The platform enables working professionals and students to search any city, state, or country and instantly receive actionable AI-driven insights regarding salary distributions, top domains, trending skills, and required languages. This eliminates the guesswork when deciding on career moves or geographic relocations.
+
+The core philosophy of the platform is captured in three words: \textit{Personalized. Dynamic. Actionable.} Every architectural and design decision was made in service of these principles. Users should never need to manually cross-reference salaries across fragmented job boards; the platform aggregates and analyzes it automatically. The dashboard dynamically updates to reflect the user's specific career trajectory, ensuring insights are highly relevant and tailored.
+
+This internship was undertaken as part of the SPPU curriculum for Third Year Information Technology students (Semester VI), Academic Year 2025--26. 
+
+\section*{2.1\quad My Contribution}
+\addcontentsline{toc}{section}{2.1 My Contribution}
+
+My contribution covered the frontend architecture, performance optimization, advanced data visualizations, and robust state persistence integration:
+
+\begin{itemize}
+    \item \textbf{Phase 1 --- Foundation:} Implementing the global Theme Architecture utilizing next-themes for seamless Light/Dark mode toggling and crafting the animated Landing Page with swirl visuals.
+    \item \textbf{Phase 2 --- User Onboarding:} Designing and integrating a mandatory Onboarding flow that securely persists the user's age, profession, and career goals into Supabase authentication metadata.
+    \item \textbf{Phase 3 --- Dashboard Architecture:} Refactoring the main dashboard into a tabbed interface (General, For You, Compare) utilizing Radix UI, preventing data overload and enhancing UX.
+    \item \textbf{Phase 4 --- Data Visualization \& Optimization:} Building complex Recharts components (Area Chart for demand trends, Radar Chart for market metrics) and engineering an instant caching mechanism to eliminate repetitive AI processing delays.
+\end{itemize}
+
+% ── 3. Problem Statement ─────────────────────────────────────────────────────
+\chapter*{3.\quad Problem Statement}
+\addcontentsline{toc}{chapter}{3. Problem Statement}
+
+The modern job market suffers from extreme data fragmentation. Existing platforms serve either as static job aggregators with no analytical insight, or complex market-research tools that are too opaque for the average professional. Users have no personalized way to analyze salaries, understand the most required tech stacks per city, or predict 5-year future industry trends side-by-side.
+
+\renewcommand{\arraystretch}{1.4}
+\begin{table}[H]
+\centering
+\caption{Key Problems and Their Impact}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{4.2cm}|X|}
+\hline
+\rowcolor{headerblue}
+\textcolor{white}{\textbf{Problem}} & \textcolor{white}{\textbf{Impact on Professionals}} \\
+\hline
+\rowcolor{rowgray}
+Fragmented Salary Data & Users rely on outdated, contradictory data when negotiating salaries or relocating. \\
+\hline
+Generic Analytics & Platforms display city-wide data that is largely irrelevant to the user's specific profession. \\
+\hline
+\rowcolor{rowgray}
+Lack of Trend Predictions & Users cannot evaluate the long-term viability or 5-year growth trajectory of a specific domain. \\
+\hline
+Inability to Compare & Evaluating two different cities side-by-side relies on manual spreadsheets and manual labor. \\
+\hline
+\rowcolor{rowgray}
+Poor UX and Load Times & Scraping AI data natively takes several seconds, leading to frustrating user experiences during research. \\
+\hline
+\end{tabularx}
+\end{table}
+
+The Trailblazer platform was built to address all of the above challenges through a structured, role-aware, analytical system. The specific engineering problems relevant to my work are:
+
+\begin{itemize}
+    \item \textbf{Personalization Persistence:} Instead of building heavy databases to store user preferences, the system required a lightweight approach to maintain age and professional targets globally across the app.
+    \item \textbf{Visual Clarity under Load:} The sheer volume of incoming analytics (Total Jobs, Avg Salaries, Top Modes, Radar Metrics, Future Trends) required a strategic layout approach; a tabbed ecosystem was necessary.
+    \item \textbf{Comparison Mechanics:} Users needed the ability to dynamically stack multiple geographic queries together and visualize salary and domain disparity without breaking mobile constraints.
+    \item \textbf{Visual Design and Responsiveness:} The UI required a premium aesthetic, replacing hardcoded dark themes with semantic configuration to seamlessly support an elegant light mode.
+\end{itemize}
+
+% ── 4. Objectives and Scope ──────────────────────────────────────────────────
+\chapter*{4.\quad Objectives and Scope}
+\addcontentsline{toc}{chapter}{4. Objectives and Scope}
+
+\section*{4.1\quad Objectives}
+\addcontentsline{toc}{section}{4.1 Objectives}
+
+The following objectives were defined and achieved across the development cycle:
+
+\begin{itemize}
+    \item \textbf{Theme Architecture:} Implemented \texttt{next-themes} using an \texttt{attribute="class"} hook to synchronize with TailwindCSS. Refactored hardcoded colors in \texttt{index.css} and \texttt{Dashboard.tsx} to semantic variables (bg-background, text-foreground, etc.).
+    \item \textbf{Landing Page Re-design:} Built a professional landing page adopting a dark, highly animated aesthetic. Included floating orbs, stagger animations, and a customized slow-spin swirl background overlay using CSS blend modes to hook the user.
+    \item \textbf{Onboarding System:} Created a \texttt{/onboarding} page featuring dynamic goal selection and autocomplete profession tracking. Engineered \texttt{useOnboarding.ts} hook to save this data natively inside Supabase \texttt{user\_metadata}.
+    \item \textbf{Dashboard Component Grouping:} Deployed \texttt{@radix-ui/react-tabs} to slice the monolithic analysis dashboard into three distinct pillars: \textbf{General}, \textbf{For You}, and \textbf{Compare}.
+    \item \textbf{For You Tab (AI Injection):} Constructed dynamic layouts rendering AI-generated tailored career advice and filtering active job listings against the user's persisted profession parameters. Included an "Edit Preferences" feedback loop.
+    \item \textbf{Comparison Interface:} Developed a highly robust `Compare` tab allowing multiple city data arrays to map into parallel indicator cards. Implemented intelligent gating (restricting to 2 locations on mobile) to protect DOM layout.
+    \item \textbf{Advanced Recharts:} Designed an interactive AreaChart utilizing gradient fills for 'Demand Trend Predictions', and an intricate RadarChart mapping five axes of market desirability metrics.
+    \item \textbf{Search Edge-Caching:} Engineered an instant caching system using React \texttt{useRef} to completely eliminate repeat processing times.
+\end{itemize}
+
+\section*{4.2\quad Scope}
+\addcontentsline{toc}{section}{4.2 Scope}
+
+My scope covered the aesthetic system, the data visualization presentation layer, user state retention, and search optimization:
+
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{|>{\bfseries}p{3.8cm}|p{5.4cm}|p{4.6cm}|}
+\hline
+\rowcolor{headerblue}
+\textcolor{white}{\textbf{Module}} & \textcolor{white}{\textbf{Frontend Deliverables}} & \textcolor{white}{\textbf{Architecture}} \\
+\hline
+\endhead
+\rowcolor{rowgray}
+Themes \& Design & Dynamic variables, next-themes wrapping, animated Landing & Tailwind configuration \\
+\hline
+Onboarding Flow & Form UI, profession autocomplete, router guards & Supabase Auth API \\
+\hline
+\rowcolor{rowgray}
+Dashboard Strategy & Tabbed Radix implementation, "For You" filtering, Caching & React View Layers \\
+\hline
+Advanced Analytics & Radar charts, Area charts, Responsive styling & Recharts mapping \\
+\hline
+\rowcolor{rowgray}
+Mobile Compare & Constraints handling, Add location input & Local State Management \\
+\hline
+\caption{Scope of Work --- Frontend Architecture and Visual Systems}
+\end{longtable}
+
+% ── 5. Methodological Details ────────────────────────────────────────────────
+\chapter*{5.\quad Methodological Details}
+\addcontentsline{toc}{chapter}{5. Methodological Details}
+
+\section*{5.1\quad Foundation Setup and Theming Architecture}
+\addcontentsline{toc}{section}{5.1 Foundation Setup and Theming Architecture}
+
+The first phase modernized the static aesthetic. The project utilized TailwindCSS, which was significantly upgraded from hard-coded properties (e.g. \texttt{bg-indigo-950}) to abstract semantic variables (\texttt{hsl(var(--background))}). A \texttt{ThemeProvider} was integrated at the root level alongside a sleek \texttt{ThemeToggle} header button. An extensive test determined that injecting \texttt{attribute="class"} ensured the HTML element correctly received the `.dark` hook required by Tailwind.
+
+\section*{5.2\quad Landing Page and Hook Mechanics}
+\addcontentsline{toc}{section}{5.2 Landing Page and Hook Mechanics}
+
+The landing page (\texttt{Landing.tsx}) was meticulously overhauled to immediately convey a premium, AI-driven brand identity. This involved utilizing a customized CSS \texttt{spin} animation overlaid upon a swirl background image using \texttt{mix-blend-screen}. Floating orb elements and staggered fade-ins were injected to produce a dynamic, living interface.
+
+\section*{5.3\quad User Metadata Onboarding}
+\addcontentsline{toc}{section}{5.3 User Metadata Onboarding}
+
+Rather than standing up an entirely new set of Postgres tables to store a user's Age Category, Job Role, and primary Goals, the \texttt{useOnboarding} hook leverages Supabase's \texttt{auth.updateUser} API. This binds the personalized criteria directly onto the session object itself. A route guard forces newly registered users into the `/onboarding` layout before granting Dashboard access.
+
+\section*{5.4\quad Dashboard Restructuring and Optimization}
+\addcontentsline{toc}{section}{5.4 Dashboard Restructuring and Optimization}
+
+The central Dashboard underwent a paradigm shift leveraging Radix UI Tabs.
+\begin{itemize}
+    \item \textbf{General Tab:} Restored and preserved existing fundamental metrics (Domain PieCharts, Salary BarCharts) alongside the new analytical tools.
+    \item \textbf{For You Tab:} Extracts the user's metadata from the context and injects it into the AI's contextual rendering. Lists only jobs heavily matching the user's stated profession.
+    \item \textbf{Compare Tab:} A sophisticated local state arrays handling parallel data loops. Employs a \texttt{window.innerWidth} check blocking catastrophic flex-overflows on mobile.
+\end{itemize}
+To mitigate the inherent sluggishness of web scraping AI, an aggressive \texttt{useRef} cache was deployed inside the \texttt{runAnalysis} block. Recalling previously checked cities is immediate and completely skips network traffic.
+
+\section*{5.5\quad Advanced Data Visualization}
+\addcontentsline{toc}{section}{5.5 Advanced Data Visualization}
+
+Standard pie charts were insufficient for advanced intelligence delivery. Added two critical tracking components:
+\begin{itemize}
+    \item \textbf{Area Trends:} Renders a 5-year speculative trend curve simulating AI predictions, styled with a sweeping monochrome gradient fill.
+    \item \textbf{Desirability Radar:} Cross-examines five metrics (Salary Scope, Work-Life Balance, Growth Base, Market Size, Remote Density) utilizing \texttt{RadarChart} mapping.
+\end{itemize}
+
+% ── 6. Tools ─────────────────────────────────────────────────────────────────
+\chapter*{6.\quad Modern Engineering Tools Used}
+\addcontentsline{toc}{chapter}{6. Modern Engineering Tools Used}
+
+\vspace{0.3cm}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{|>{\bfseries\color{white}\columncolor{headerblue}}p{3.8cm}|X|}
+\hline
+\rowcolor{headerblue}
+\textcolor{white}{\textbf{Tool / Technology}} & \textcolor{white}{\textbf{Purpose / Usage}} \\
+\hline
+\rowcolor{rowgray}
+React.js + TypeScript & Frontend UI for all pages: Dashboard, Landing Page, Onboarding, Authentication. \\
+\hline
+Vite & Build tooling --- fast HMR in development, optimized production bundle with tree-shaking. \\
+\hline
+\rowcolor{rowgray}
+Supabase & Authentication infrastructure and `user\_metadata` localized state management. \\
+\hline
+Recharts & Deep integration for generating BarCharts, PieCharts, RadarCharts, and AreaCharts. \\
+\hline
+\rowcolor{rowgray}
+Tailwind CSS & Utility-first CSS for design layout, integrated extensively with HSL variables. \\
+\hline
+Radix UI & Accessible UI primitives utilized heavily for the Tabbed architecture routing. \\
+\hline
+\rowcolor{rowgray}
+next-themes & Controlled the global distribution of Dark mode HTML tagging. \\
+\hline
+React Router v6 & Client-side routing with nested layouts, protected route guards protecting dashboard logic. \\
+\hline
+\end{tabularx}
+
+% ── 7. Achievements ──────────────────────────────────────────────────────────
+\chapter*{7.\quad Any Achievement}
+\addcontentsline{toc}{chapter}{7. Any Achievement}
+
+The Trailblazer internship, while primarily academic in nature, generated several meaningful professional and technical achievements:
+
+\begin{itemize}
+    \item \textbf{Full-Stack Intelligence Platform:} The platform constitutes a production-grade project demonstrating real-world engineering competency across React, TypeScript, and Data Visualization workflows.
+    \item \textbf{Advanced Visualization Competency:} Mastered rendering complex, responsive multi-channel SVG datagrams using Recharts.
+    \item \textbf{State Edge Optimization:} Overcame severe latency problems by engineering native \texttt{useRef} hashing to cache multi-megabyte payloads in real-time.
+    \item \textbf{Professional Network:} The internship provided ongoing mentorship from \textbf{Mr. Vinit. R. Tribhuvan} shaping core understanding of modern app architecture.
+\end{itemize}
+
+% ── 8. Outcome / Results ─────────────────────────────────────────────────────
+\chapter*{8.\quad Outcome / Results of Internship Work}
+\addcontentsline{toc}{chapter}{8. Outcome / Results of Internship Work}
+
+All implemented features are fully integrated into the Trailblazer platform. The following represents the final state of each major deliverable:
+
+\renewcommand{\arraystretch}{1.4}
+\begin{table}[H]
+\centering
+\caption{Final Deliverable Status}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{4.4cm}|X|>{\centering\arraybackslash}p{2.2cm}|}
+\hline
+\rowcolor{headerblue}
+\textcolor{white}{\textbf{Deliverable}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Status}} \\
+\hline
+\rowcolor{rowgray}
+Theme Architecture & Global Light/Dark transition via \texttt{next-themes} & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+Landing Overlay & Elaborate CSS spin / animated visual hook & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+\rowcolor{rowgray}
+Onboarding Module & Route-guarded forms capturing user goals & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+Dashboard Tabs & Radix abstraction separating metrics from comparison & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+\rowcolor{rowgray}
+Personalized View & "For You" contextual AI readouts & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+Recharts Upgrades & Future Projections \& Radar tracking & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+\rowcolor{rowgray}
+Edge Caching & Native memory retention overriding API waits & \textcolor{civicgreen}{\textbf{Complete}} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.4cm}
+
+The key deliverables of the internship, in summary:
+
+\begin{enumerate}
+    \item A globally themed ecosystem respecting system preferences and eliminating unreadable dark-theme locks.
+    \item A fully integrated personalized tracking flow bypassing database bloat by binding to metadata.
+    \item A compartmentalized tracking dashboard preventing visual overload and streamlining direct UX.
+    \item A specialized `Compare` algorithm capable of stacking global cities side-by-side without overlapping UI containers.
+    \item Re-engineered loading delays utilizing intelligent frontend caching mechanisms.
+    \item Highly immersive data visualizations simulating high-end corporate analytics dashboards.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Key Technical Learnings Integrated into Outcomes:}
+
+\begin{itemize}
+    \item \textbf{Declarative UI Separation:} Moving bloated JSX conditionals behind logical abstraction layers (Tabs).
+    \item \textbf{CSS Blend Compositing:} Leveraging \texttt{mix-blend} states to produce GPU accelerated premium animations heavily decreasing resource drain versus loaded video nodes.
+    \item \textbf{State Locality vs Globality:} Navigating when to use global contexts (Supabase session) versus transient refs (Search cache array).
+\end{itemize}
+
+\vspace{0.5cm}
+
+\noindent The Trailblazer internship provided an intensive, end-to-end experience in building a modern SAAS dashboard. Over the timeline, the project evolved into a profoundly beautiful and technically streamlined platform, addressing slow API calls and lack of user identification via sophisticated engineering.
+
+\vspace{1cm}
+\noindent\textbf{Spondon Nath}\\
+\noindent Roll No: 33215\\
+\noindent TE-IT, PICT Pune\\
+\noindent Academic Year 2025--26
+
+\end{document}

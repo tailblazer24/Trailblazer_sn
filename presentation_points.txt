@@ -1,0 +1,38 @@
+# Career Compass (Trailblazer) - Project Presentation Points
+
+## 1. Project Overview
+- A modern, highly interactive, and type-safe web application.
+- Architecture focuses on a clear separation of concerns, high performance, and accessibility.
+- Implements a modern "Backend-as-a-Service" (BaaS) architecture to handle complete user flows and data storage seamlessly.
+
+## 2. Core Frontend Tech Stack
+- Frontend Library: React (v18) - Enables component-driven architecture and reactive UI.
+- Language: TypeScript - Used heavily throughout the project to ensure type-safety, catch errors during development, and improve code maintainability.
+- Build Tool & Bundler: Vite - Chosen for its extremely fast Hot Module Replacement (HMR) and optimized production builds compared to traditional Webpack.
+
+## 3. Backend, Database & Authentication
+- Service: Supabase (@supabase/supabase-js)
+- Why: Provides a robust PostgreSQL database, built-in Authentication, and realtime subscriptions. It acts as the backbone for user data, profiles, and potentially job/career insights.
+
+## 4. UI/UX, Styling & Design System
+- CSS Framework: Tailwind CSS - Utility-first styling for rapid UI development and a highly customized design scheme.
+- UI Component Library: Shadcn UI paired with Radix UI Primitives. Radix provides unstyled, accessible, and interactive frontend components (Dialogs, Dropdowns, Accordions), while Shadcn/Tailwind provides the premium design layer.
+- Theming: Next Themes (next-themes) - Implements sophisticated light and dark mode toggling.
+- Data Visualization: Recharts - Used to display analytics, skill progressions, or career-related metrics dynamically.
+- Animations & Aesthetics: Tailwind CSS Animate, Embla Carousel (for sliding content), and Lucide React (for crisp, consistent iconography).
+
+## 5. State Management & Data Fetching
+- Implementation: TanStack React Query (@tanstack/react-query)
+- Why: It handles complex asynchronous state, caching, synchronization, and background updates, minimizing the need for complex global state management (like Redux).
+
+## 6. Routing & Navigation
+- Implementation: React Router DOM (v6) - Manages seamless Client-Side Routing (Single Page Application paradigm).
+
+## 7. Forms & Validation
+- Implementation: React Hook Form + Zod
+- Why: React Hook Form provides performant, unopinionated form state management, while Zod ensures strict schema-based frontend validation before data hits the Supabase backend.
+
+## 8. Code Quality & Testing Strategy
+- End-to-End Testing: Playwright - Simulates real user flows across the browser.
+- Unit/Integration Testing: Vitest + React Testing Library - To test individual component business logic and rendering.
+- Linting/Formatting: ESLint - Ensures consistent code style across the TypeScript codebase.
